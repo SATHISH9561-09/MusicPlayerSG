@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>$ - Music Streaming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">$</span>
+                <span class="logo-text">Music</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" id="homeBtn">
+                    <span class="icon">🏠</span>
+                    <span>Home</span>
+                </a>
+                <a href="#" class="nav-item" id="searchNavBtn">
+                    <span class="icon">🔍</span>
+                    <span>Search</span>
+                </a>
+                <a href="#" class="nav-item" id="libraryBtn">
+                    <span class="icon">📚</span>
+                    <span>Your Library</span>
+                </a>
+            </nav>
+            <div class="playlists">
+                <h3>Playlists</h3>
+                <a href="#" class="playlist-item" id="likedSongsBtn">❤️ Liked Songs</a>
+                <a href="#" class="playlist-item" id="recentlyPlayedBtn">⏱️ Recently Played</a>
+                <a href="#" class="playlist-item" id="myPlaylistBtn">🎵 My Playlist</a>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-content">
+                    <h1 id="pageTitle">Now Playing</h1>
+                </div>
+                <div class="user-profile">
+                    <span>👤</span>
+                </div>
+            </header>
+
+            <!-- Search Bar -->
+            <div class="search-container" id="searchContainer" style="display: none;">
+                <input type="text" id="searchInput" placeholder="Search songs..." class="search-input">
+                <div class="search-results" id="searchResults"></div>
+            </div>
+
+            <!-- Now Playing Section -->
+            <div class="now-playing-section" id="nowPlayingSection">
+                <div class="album-art-container">
+                    <div class="album-art">
+                        <div class="album-icon">🎵</div>
+                    </div>
+                </div>
+                <div class="song-info">
+                    <h2 class="song-title">Select a song to play</h2>
+                    <p class="song-artist">$ Music</p>
+                </div>
+            </div>
+
+            <!-- Playlist Section -->
+            <div class="playlist-section" id="playlistSection">
+                <div class="section-header">
+                    <h2 id="sectionTitle">Your Songs</h2>
+                    <span class="sort-btn" id="sortBtn">📊</span>
+                </div>
+                <div class="songs-list" id="songsList">
+                    <!-- Songs will be populated here -->
+                </div>
+            </div>
+
+            <!-- Liked Songs View -->
+            <div class="playlist-section" id="likedSongsSection" style="display: none;">
+                <h2>❤️ Liked Songs</h2>
+                <div class="songs-list" id="likedSongsList"></div>
+            </div>
+
+            <!-- Recently Played View -->
+            <div class="playlist-section" id="recentlyPlayedSection" style="display: none;">
+                <h2>⏱️ Recently Played</h2>
+                <div class="songs-list" id="recentlyPlayedList"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Player -->
+    <div class="player">
+        <div class="player-container">
+            <!-- Song Info -->
+            <div class="player-song-info">
+                <div class="player-album-art">
+                    <div class="small-album-icon">🎵</div>
+                </div>
+                <div class="player-text">
+                    <p class="player-title">No song playing</p>
+                    <p class="player-artist">$ Music</p>
+                </div>
+                <button class="like-btn" id="likeBtn" title="Like">🤍</button>
+            </div>
+
+            <!-- Player Controls -->
+            <div class="player-controls">
+                <div class="progress-container">
+                    <span class="time" id="currentTime">0:00</span>
+                    <div class="progress-bar">
+                        <div class="progress" id="progress"></div>
+                        <input type="range" id="progressInput" min="0" max="100" value="0" class="progress-slider">
+                    </div>
+                    <span class="time" id="duration">0:00</span>
+                </div>
+
+                <div class="controls">
+                    <button class="control-btn" id="prevBtn" title="Previous">⏮️</button>
+                    <button class="control-btn play-btn" id="playBtn" title="Play">▶️</button>
+                    <button class="control-btn" id="nextBtn" title="Next">⏭️</button>
+                    <button class="control-btn" id="repeatBtn" title="Repeat">🔁</button>
+                </div>
+            </div>
+
+            <!-- Volume Control -->
+            <div class="volume-control">
+                <span class="volume-icon">🔊</span>
+                <input type="range" id="volumeInput" min="0" max="100" value="70" class="volume-slider">
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden Audio Player -->
+    <audio id="audioPlayer"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
